@@ -1,0 +1,3 @@
+# The script must keep LF endings on every platform: a CRLF shebang or line
+# breaks bash, including in `curl ... | bash`.
+* text=auto eol=lf

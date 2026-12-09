@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: shellcheck and bash -n
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: |
+          shellcheck --version
+          shellcheck velonet.sh tests/smoke.sh
+      - name: bash -n
+        run: |
+          bash -n velonet.sh
+          bash -n tests/smoke.sh
+
+  smoke:
+    name: smoke test (${{ matrix.name }})
+    needs: lint
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux, bash 5
+            os: ubuntu-latest
+            bash: bash
+          - name: macOS, bash 3.2
+            os: macos-latest
+            # The bash every Mac ships; the one-liner runs with it.
+            bash: /bin/bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke test
+        env:
+          BASH_BIN: ${{ matrix.bash }}
+        run: bash tests/smoke.sh
+      - name: A real run, for the log
+        run: ${{ matrix.bash }} velonet.sh --no-color
