@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="network-test-cli: What is my IP, latency and speed, from your terminal" width="100%"></p>
+
 # network-test-cli
 
 **What is my IP, latency, DNS, MTU and speed test from your terminal.** One command, nothing to install, no root. Free and open source, by [VeloRDP](https://velordp.cloud).
@@ -10,6 +12,8 @@
 ```sh
 curl -sL https://velordp.cloud/net.sh | bash
 ```
+
+<p align="center"><img src="assets/demo.png" alt="network-test-cli example" width="90%"></p>
 
 Just want your IP address?
 
